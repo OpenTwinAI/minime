@@ -1,0 +1,33 @@
+# MiniMe core configuration
+
+agent:
+  name: MiniMe
+  version: "0.1.0"
+
+llm:
+  provider: anthropic
+  model: claude-sonnet-4-6
+  max_tokens: 4096
+  temperature: 0.3
+
+approval:
+  channel: telegram          # telegram | dashboard | both
+  timeout_minutes: 30
+  reminder_minutes: 10       # send reminder if no response after this
+
+brain:
+  assembly_order:
+    - identity               # always first
+    - working                # session context
+    - behavioral             # shapes tone of all responses
+    - semantic               # facts about the world
+    - episodic               # recent events
+    - professional           # work context
+
+session:
+  wipe_working_memory: true  # clear /brain/working/ at end of session
+  persist_learned_facts: true # auto-update semantic lobe from conversations
+
+logging:
+  audit_log_path: ./logs/audit.jsonl
+  max_log_size_mb: 50

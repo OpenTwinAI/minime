@@ -1,0 +1,37 @@
+# MiniMe Permission Matrix
+# Levels: auto | ask | block
+
+email:
+  read:     auto
+  draft:    auto
+  send:     ask
+  reply:    ask
+  delete:   block        # never delete emails autonomously
+
+sms:
+  send:     ask
+
+calendar:
+  read:     auto
+  create:   ask
+  modify:   ask
+  delete:   ask
+
+message:
+  send:     ask          # Slack, Discord, Signal, Telegram to others
+
+web:
+  search:   auto
+  browse:   auto
+  form_submit: block
+  purchase:    block
+
+# Override: actions involving specific high-sensitivity contacts always ask
+# regardless of the default above. Add contact identifiers here.
+always_ask_for_contacts: []
+
+# Actions that always require approval regardless of any other setting
+always_block:
+  - web.purchase
+  - email.delete
+  - web.form_submit

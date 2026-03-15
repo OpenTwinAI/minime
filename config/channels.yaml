@@ -1,0 +1,27 @@
+# Active channel integrations
+
+channels:
+  email:
+    enabled: true
+    provider: gmail
+    mcp_url: "https://gmail.mcp.claude.com/mcp"  # already connected
+
+  calendar:
+    enabled: true
+    provider: google_calendar
+    mcp_url: "https://gcal.mcp.claude.com/mcp"   # already connected
+
+  sms:
+    enabled: false
+    provider: twilio
+    # Configure when ready:
+    # account_sid: ${TWILIO_ACCOUNT_SID}
+    # auth_token: ${TWILIO_AUTH_TOKEN}
+    # from_number: ${TWILIO_FROM_NUMBER}
+
+  owner_approval:
+    enabled: false
+    provider: telegram
+    # Configure when ready:
+    # bot_token: ${TELEGRAM_BOT_TOKEN}
+    # owner_chat_id: ${TELEGRAM_OWNER_CHAT_ID}
